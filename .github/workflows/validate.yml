@@ -1,0 +1,39 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate manifests JSON
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          bad = 0
+          for p in list(pathlib.Path('.').rglob('.claude-plugin/*.json')):
+              try:
+                  json.loads(p.read_text(encoding='utf-8'))
+                  print(f'ok   {p}')
+              except json.JSONDecodeError as e:
+                  print(f'FAIL {p}: {e}'); bad = 1
+          sys.exit(bad)
+          PY
+
+      - name: Validate skills
+        run: python3 scripts/validate.py --strict
+
+      - name: Shellcheck install script
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+          shellcheck scripts/install.sh

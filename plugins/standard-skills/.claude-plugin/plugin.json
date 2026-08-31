@@ -1,0 +1,13 @@
+{
+  "name": "standard-skills",
+  "version": "0.1.0",
+  "description": "Standard, reusable skills for everyday engineering and documentation work.",
+  "author": {
+    "name": "huxiaohei",
+    "email": "hu.liu@kiwigame.com"
+  },
+  "homepage": "https://github.com/huxiaohei/Skills",
+  "repository": "https://github.com/huxiaohei/Skills",
+  "license": "MIT",
+  "keywords": ["skills", "claude-code", "productivity"]
+}

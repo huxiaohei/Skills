@@ -1,0 +1,21 @@
+{
+  "name": "huxiaohei-skills",
+  "owner": {
+    "name": "huxiaohei",
+    "email": "hu.liu@kiwigame.com",
+    "url": "https://github.com/huxiaohei"
+  },
+  "metadata": {
+    "description": "A curated collection of standard Claude skills.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "standard-skills",
+      "source": "./plugins/standard-skills",
+      "description": "Standard, reusable skills for everyday engineering and documentation work.",
+      "version": "0.1.0",
+      "category": "productivity"
+    }
+  ]
+}
