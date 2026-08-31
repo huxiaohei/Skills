@@ -81,6 +81,7 @@ CI 在每次 push 和 PR 时跑同样的检查。
 | skill | 插件 | 作用 |
 | --- | --- | --- |
 | `git-commit-message` | standard-skills | 从 diff 生成 Conventional Commits 提交信息 |
+| `shuo-ren-hua` | standard-skills | 按听众（爸妈 / 老板 / 设计师 / 工程师）调整讲法，用大白话中文解释任何东西 |
 
 ## License
 
